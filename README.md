@@ -14,34 +14,34 @@ injected library.
 
 ## Install
 
+One line in Terminal — nothing to download first:
+
 ```bash
-git clone <this repo>
+curl -fsSL https://raw.githubusercontent.com/alexkkork/rove-mac/main/install.sh | bash
+```
+
+It installs the pinned Roblox build, swaps in Rove, and ad-hoc signs it.
+
+<details>
+<summary>Prefer to clone?</summary>
+
+```bash
+git clone https://github.com/alexkkork/rove-mac
 cd rove-mac
 ./install.sh
 ```
+</details>
 
-The installer stops Roblox, fetches the pinned arm64 build from
-`setup.rbxcdn.com`, swaps in `libmimalloc.3.dylib`, and ad-hoc signs the app.
+## Use
 
-## Run
+1. `open -a Roblox`, log in, join any game.
+2. Rove listens on `127.0.0.1:7243-7248`. Send a script with `send.py`:
 
 ```bash
-open -a Roblox          # launch, log in, join any game
-python3 send.py script.lua
-echo 'print("hi")' | python3 send.py -
+curl -fsSL https://raw.githubusercontent.com/alexkkork/rove-mac/main/send.py -o ~/rove-send.py
+python3 ~/rove-send.py yourscript.lua
+# or pipe a one-off:
+echo 'print("hello from Rove")' | python3 ~/rove-send.py -
 ```
 
-`print` / `warn` / `error` output shows up in the newest log under
-`~/Library/Logs/Roblox/`.
-
-Rove listens on `127.0.0.1`, first free port in **7243–7248** (loopback only).
-
-## Uninstall / revert
-
-Delete `/Applications/Roblox.app` and reinstall Roblox normally from
-roblox.com, or just run Roblox's own updater.
-
----
-
-Client-side tooling for authorized use on your own account. Pinned to one Roblox
-version; a Roblox update will break it until rebuilt against new offsets.
+> Use an alt account.
